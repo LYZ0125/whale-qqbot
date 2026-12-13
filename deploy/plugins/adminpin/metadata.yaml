@@ -1,0 +1,7 @@
+name: adminpin
+display_name: AdminPIN 临时提权
+author: QQ接入-工作区
+version: 1.0.0
+desc: 任意账号在对话框发送 /adminpin <PIN> 校验通过后，临时获得管理员权限（可运行 shell、修改设置），有效期与 PIN 均可配置；管理员可用 /setadminpin <新PIN> 修改 PIN。
+short_desc: PIN 校验临时提权
+repo: ""

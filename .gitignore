@@ -1,0 +1,19 @@
+# 密钥与本地状态
+.env
+*.key
+secret.key
+users.json
+data/
+staging/
+shoot/
+*.tgz
+*.db
+maintenance.log
+*.state
+
+# 系统
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/

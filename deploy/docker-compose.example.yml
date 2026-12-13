@@ -1,0 +1,65 @@
+name: qqbot
+
+services:
+  astrbot:
+    image: soulter/astrbot:latest
+    container_name: astrbot
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      # 只绑定回环地址，公网无法直连；本机通过 SSH 隧道访问。
+      - "127.0.0.1:6185:6185"   # AstrBot WebUI
+      - "127.0.0.1:6199:6199"   # OneBot v11 反向 WebSocket
+    volumes:
+      - ./astrbot/data:/AstrBot/data
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  snowluma:
+    image: motricseven7/snowluma:latest
+    container_name: snowluma
+    restart: unless-stopped
+    shm_size: 1gb
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 1048576
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp=unconfined
+    environment:
+      TZ: Asia/Shanghai
+      VNC_PASSWD: ${VNC_PASSWD}
+      SNOWLUMA_UID: 1000
+      SNOWLUMA_GID: 1000
+      SNOWLUMA_WEBUI_HOST: 0.0.0.0
+      SNOWLUMA_WEBUI_PORT: 5099
+      SNOWLUMA_LOG_LEVEL: warn
+      SNOWLUMA_SCREEN: 1280x720x24
+      SNOWLUMA_HOOK_AUTOLOAD: 1
+      SNOWLUMA_QQ_FLAGS: "--disable-gpu --disable-software-rasterizer --disable-gpu-compositing"
+      SNOWLUMA_ACCEPT_EULA: 1
+      SNOWLUMA_ACCEPT_PRIVACY: 1
+    ports:
+      # 只绑定回环地址，公网无法直连；本机通过 SSH 隧道访问。
+      - "127.0.0.1:5099:5099"   # SnowLuma WebUI
+      - "127.0.0.1:6081:6081"   # noVNC 扫码桌面
+      - "127.0.0.1:3000:3000"   # OneBot HTTP（服务器脚本发消息用，仅回环）
+    volumes:
+      - ./snowluma/data:/app/data
+      - ./snowluma/config:/app/.config
+      - ./snowluma/local:/app/.local/share
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"

@@ -1,0 +1,20 @@
+# crontab -e （root）
+# 路径按实际部署改：/opt/qqbot
+
+# 每天 03:00 把当天对话压成摘要并重置会话
+0 3 * * *   /opt/qqbot/daily-reset.sh >> /opt/qqbot/maintenance.log 2>&1
+
+# 每 5 分钟：QQ 掉线看门狗（重启抢救，三次失败进入冷却）
+*/5 * * * * /usr/bin/python3 /opt/qqbot/qq-watchdog.py >> /opt/qqbot/maintenance.log 2>&1
+
+# 每 10 分钟：自检（负载/内存/磁盘/容器/适配器），异常才告警
+*/10 * * * * /usr/bin/python3 /opt/qqbot/selfcheck.py >> /opt/qqbot/maintenance.log 2>&1
+
+# 每天 23:00：预算检查（超预算提醒）
+0 23 * * *  /usr/bin/python3 /opt/qqbot/budget-check.py >> /opt/qqbot/maintenance.log 2>&1
+
+# 每周六 17:30：周报
+30 17 * * 6 /usr/bin/python3 /opt/qqbot/weekly-report.py >> /opt/qqbot/maintenance.log 2>&1
+
+# 每天 04:00：备份（错开 03:00 的摘要任务，低优先级）
+0 4 * * *   nice -n 19 /opt/qqbot/backup.sh >> /opt/qqbot/maintenance.log 2>&1
