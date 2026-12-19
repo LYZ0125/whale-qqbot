@@ -1,0 +1,44 @@
+name: 🐛 Bug 报告
+description: 某一步跑不通 / 机器人出问题了
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先看 [`docs/pitfalls.md`](https://github.com/LYZ0125/whale-qqbot/blob/main/docs/pitfalls.md)，九成问题在里面。
+        贴日志时记得**把 key / token / QQ 号打码**。
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 一句话 + 你期望的结果
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 执行了 xxx
+        2. 看到 xxx
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志 / 报错
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      placeholder: Ubuntu 22.04 / 2C2G / AstrBot v4.x / Docker 29.x
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自检
+      options:
+        - label: 我已看过 docs/pitfalls.md
+          required: true
+        - label: 我贴的日志里没有未打码的密钥
+          required: true

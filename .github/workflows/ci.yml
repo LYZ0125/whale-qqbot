@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Python syntax check (py_compile)
+        run: |
+          set -e
+          files=$(find deploy -name '*.py' -print)
+          echo "$files"
+          python -m py_compile $files
+          echo "py_compile OK ($(echo "$files" | wc -l) files)"
+
+      - name: Shell syntax check (bash -n)
+        run: |
+          set -e
+          for f in $(find deploy -name '*.sh' -print); do
+            bash -n "$f" && echo "OK $f"
+          done
+
+      - name: Leak scan (no obvious secrets committed)
+        run: |
+          set -e
+          if grep -rnE 'sk-[A-Za-z0-9]{16,}|c2b1c0[0-9a-f]{10}|github_pat_|ghp_[A-Za-z0-9]{20,}' \
+               --include='*.py' --include='*.sh' --include='*.json' --include='*.yml' --include='*.yaml' --include='*.md' .; then
+            echo "::error::potential secret committed"; exit 1
+          fi
+          echo "no obvious secrets"

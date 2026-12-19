@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 先看踩坑手册
+    url: https://github.com/LYZ0125/whale-qqbot/blob/main/docs/pitfalls.md
+    about: 12 条真踩过的坑，九成问题在里面
+  - name: 部署指南
+    url: https://github.com/LYZ0125/whale-qqbot/blob/main/docs/deploy.md
+    about: 从零到跑通

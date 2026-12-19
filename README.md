@@ -1,5 +1,9 @@
 # qq-ai-companion · 一个能自己照顾自己的 QQ 机器人
 
+[![ci](https://github.com/LYZ0125/whale-qqbot/actions/workflows/ci.yml/badge.svg)](https://github.com/LYZ0125/whale-qqbot/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/LYZ0125/whale-qqbot)](https://github.com/LYZ0125/whale-qqbot/releases)
+![license](https://img.shields.io/github/license/LYZ0125/whale-qqbot)
+
 > 用 Docker Compose 在一个 2 核 2G 的云服务器上，跑一个微信化/QQ 化的 AI 陪伴机器人。
 > 连续运行 30+ 天，带记忆、省钱、自检、掉线自愈、白名单权限与运维通道。
 
@@ -42,11 +46,19 @@
 宿主机上还有一组定时任务：每日摘要重置、掉线看门狗、预算检查、周报、风险巡检、备份、自检。
 以及一个「纸条」通道：机器人在聊天里收到的运维指令写成文件，宿主机 agent 轮询执行后回写结果。
 
+## 它跑起来的样子
+
+配套的「小院 · 看板」（[xiaoyuan-site](https://github.com/LYZ0125/xiaoyuan-site)）把每天的日记汇成了一份只有家里人能看的数据看板：
+
+![小院看板](docs/assets/dashboard-top.jpg)
+
+> 截图是脱敏的演示数据（看的是「日常」，默认不显示运维记录）。
+
 ## 快速开始
 
 ```bash
 # 1) 准备
-git clone <this-repo> && cd qq-ai-companion
+git clone https://github.com/LYZ0125/whale-qqbot.git && cd whale-qqbot
 cp deploy/.env.example deploy/.env && vi deploy/.env      # 填 token / 密码
 mkdir -p data/astrbot data/snowluma
 
@@ -77,7 +89,13 @@ deploy/
 docs/
   architecture.md              数据流与状态文件
   pitfalls.md                  ★ 踩坑手册（12 条，都是真踩过的）
+  deploy.md                    从零到跑通的部署指南
+  article-30-days.md           长文版（给普通读者）
   cron.example                 定时任务样例
+.github/
+  workflows/ci.yml             CI：py_compile / bash -n / 密钥泄漏扫描
+  ISSUE_TEMPLATE/              issue 模板
+CONTRIBUTING.md               参与贡献
 ```
 
 ## 实测成本

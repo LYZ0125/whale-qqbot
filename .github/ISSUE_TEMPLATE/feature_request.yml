@@ -1,0 +1,25 @@
+name: 💡 想法 / 改进
+description: 有个点子，或者文档哪里没说清
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想法
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么有用
+  - type: dropdown
+    id: area
+    attributes:
+      label: 属于哪块
+      options:
+        - 文档
+        - 省钱 / 上下文
+        - 记忆 / 人格
+        - 自检 / 告警
+        - 插件
+        - 其他
