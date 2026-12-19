@@ -97,6 +97,8 @@ docs/
 
 真正的干货在 [docs/pitfalls.md](docs/pitfalls.md)：内存换页导致的整机假死、QQ 掉线 8 天的复盘、插件冲突、上下文省钱的正确姿势、配置 BOM 坑、PowerShell/ssh 引号坑……
 
+面向普通读者的长文版：[docs/article-30-days.md](docs/article-30-days.md)（「我让一个 QQ 陪伴机器人稳定跑了 30 天，踩了 12 个坑」）。
+
 ## License
 
 MIT
