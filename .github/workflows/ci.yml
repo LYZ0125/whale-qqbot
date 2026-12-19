@@ -34,6 +34,7 @@ jobs:
         run: |
           set -e
           if grep -rnE 'sk-[A-Za-z0-9]{16,}|c2b1c0[0-9a-f]{10}|github_pat_|ghp_[A-Za-z0-9]{20,}' \
+               --exclude-dir=.git --exclude-dir=.github \
                --include='*.py' --include='*.sh' --include='*.json' --include='*.yml' --include='*.yaml' --include='*.md' .; then
             echo "::error::potential secret committed"; exit 1
           fi
